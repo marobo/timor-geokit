@@ -1,0 +1,62 @@
+# Source manifest: the auditable record of what this release is.
+# Files listed here are committed under data/raw/<key>/ and must match these checksums exactly.
+key: hdx-codab-tls-v01
+title: "Timor-Leste - Subnational Administrative Boundaries (COD-AB)"
+version: "01"
+status: source_of_record  # decision 2026-12-11 (Q2): levels 1-3
+
+publisher:
+  source: "World Health Organization (WHO)"
+  maintainer: "OCHA Field Information Services Section (FISS)"
+  contributor: "OCHA Regional Office for Asia and the Pacific (ROAP)"
+  distributor: "Humanitarian Data Exchange (HDX)"
+
+homepage: "https://data.humdata.org/dataset/cod-ab-tls"
+metadata_api: "https://data.humdata.org/api/3/action/package_show?id=cod-ab-tls"
+
+license:
+  id: CC-BY-IGO-3.0
+  title: "Creative Commons Attribution 3.0 IGO (CC BY-IGO)"
+  url: "https://creativecommons.org/licenses/by/3.0/igo/"
+  attribution_required: true
+
+dates:
+  boundaries_created_by_source: 2020-01-01
+  last_edit_before_publishing: 2020-01-01
+  valid_for_humanitarian_use: 2020-09-11
+  reviewed_for_accuracy: 2025-10-30
+  resource_last_modified: 2026-12-08
+  retrieved: 2026-12-11
+
+levels:
+  admin1: 13  # municipalities (Atauro not separate; see caveats)
+  admin2: 65  # administrative posts
+  admin3: 442  # sucos ("for information only", see caveats)
+
+files:
+  - path: tls_admin_boundaries.shp.zip
+    resource_url: "https://data.humdata.org/dataset/ee4a485c-9180-43db-9672-55e18dac5f96/resource/0c7436ad-0804-4f2e-99ce-1cd5588d7735/download/tls_admin_boundaries.shp.zip"
+    sha256: b615fe3fa94599106b04af40f9f2db1e6e9e7dcaf546ffc086a5ebaaa5a5812b
+    bytes: 6092074
+    contents: "tls_admin0..3, tls_adminlines, tls_adminpoints (.shp/.shx/.dbf/.prj/.cpg UTF-8), EPSG:4326"
+
+# Verbatim from HDX metadata.
+caveats: |
+  The island of Atauro, formerly an administrative post (administrative level 2 feature) of the Dili
+  administrative level 1 feature, became an independent administrative level 1 feature on 1 January 2022.
+  This is not reflected in this COD-AB (or in the COD-PS).
+
+  Govt Decree Law No 16/2017 (31 March 2017) - created several new administrative level 3 units (sucos).
+  GIS data is not yet available. The data included here for Admin level 3 are for information only and
+  should not be considered official. Admin levels 0, 1, 2 are believed to be correct, except for the case
+  of Atauro mentioned above.
+
+methodology: |
+  Dataset: Direct Observational Data/Anecdotal Data.
+  P-codes: P-codes built from the ISO3 code in dotted three-digit levels, such as TLS.001.002.
+  Source unit codes are kept as srcid.
+
+known_issues:  # from docs/GEOKIT_DATA_INVENTORY.md section 5; stored verbatim, never corrected (decision Q5)
+  - "Apparent name typos: Lleolima, Ppurugoa, Rrailaco Craic, Rrailaco Leten, Rraiheu, Rraifun"
+  - "Single-language names only (lang=pt); adm*_name1..3 empty"
+  - "No aldeia (admin 4) level"

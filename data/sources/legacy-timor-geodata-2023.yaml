@@ -1,0 +1,48 @@
+# Source manifest for the shapefiles bundled in the legacy marobo/timor_geodata app.
+# Role (decision 2026-12-11, Q2): history and old codes only. Never the current geometry.
+key: legacy-timor-geodata-2023
+title: "timor_geodata bundled shapefiles"
+status: historical
+
+origin:
+  repository: "https://github.com/marobo/timor_geodata"
+  commit: f951804b10806d08601f1d1edf837817f6f42368
+  path: shapefiles/
+  first_committed: 2023-04-21
+
+lineage: |
+  Subdistrict.shp.xml: created 2007-03-21 (ArcGIS) from "Admin Boundaries\tl-who-ad2-ply.shp" (a WHO admin-2
+  layer), re-exported 2012-11-23 into "C:\iGIS\R4D\01_Geodatabase\AdministrativeDevision.gdb".
+  District.shp and Suco.shp carry no metadata; they share extent and code system with Subdistrict.shp.
+  Suco SUCOCODE joins 1:1 to HDX COD-AB adm3_srcid (442/442).
+
+license:
+  id: null
+  note: "Not documented. Presumed WHO lineage (see above). Already public in the origin repository."
+
+encoding: cp1252  # DBF LDID 0x57; no .cpg files
+
+files:
+  - {path: District.dbf, sha256: 3798cd4e3bada7e2ba98dc01f89f30f60a4d7aa6520ca5c7cbaf8754986e25a6}
+  - {path: District.prj, sha256: 98aaf3d1c0ecadf1a424a4536de261c3daf4e373697cb86c40c43b989daf52eb}
+  - {path: District.shp, sha256: 6a31f858fd9c65d4e1c3c179bc6b11bd2b9f73e1d6ac0358d709b13db4f151bc}
+  - {path: District.shx, sha256: 764438201f21b0d2ba64f5541c05bf42523ace9b02522aeec70ff88ce4c2f2a1}
+  - {path: Subdistrict.dbf, sha256: ce24093542568743031c7847c427036c1f2bca52ba4b2e5aefd5d059fcdcceb7}
+  - {path: Subdistrict.idx, sha256: 98ea7d15980666382e6845ebaa84308c7dec2717878bab8084f86343d322d9da}
+  - {path: Subdistrict.prj, sha256: a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4}
+  - {path: Subdistrict.sbn, sha256: 85882ecb691e9415ba322962c1c9f0bd954bda7b601e09c1f36a5acd3944adc3}
+  - {path: Subdistrict.sbx, sha256: ce035a3cc3eaa01683244c0bdd86c853c88e3a78c35611572738a7addb94405d}
+  - {path: Subdistrict.shp, sha256: 0dab76994c52db41a8bac027870590d991f4bd7ad4c975ef94d9f4014cfa04b8}
+  - {path: Subdistrict.shp.xml, sha256: 34845ce6ef467c6aec730015045abd081ee80c50d014f48808bc821ef4da210e}
+  - {path: Subdistrict.shx, sha256: e22e9bb5ad0c276a6411726748560ac4c29c76f18959fdc24ddab7a45344aa51}
+  - {path: Suco.dbf, sha256: 01657c95917d1c8506d7be201951f6f2214643db2883f35808486e327679843b}
+  - {path: Suco.prj, sha256: 98aaf3d1c0ecadf1a424a4536de261c3daf4e373697cb86c40c43b989daf52eb}
+  - {path: Suco.shp, sha256: 9f5208c7a28de5af1457d0f874ac05fc37e8e7c1d643b6d94a31639545b96715}
+  - {path: Suco.shx, sha256: ca68073a1f6a8f859f4f6f675711013a1a6855a9d0bbe16befe7e3cc23cce6fe}
+
+# Both remain available in the origin repository at the commit above.
+excluded_from_this_repository:
+  - file: Aldeia.shp
+    reason: "Decision Q4: aldeia points not imported; no provenance; license unknown (public repo)."
+  - file: subdistricts.shp
+    reason: "Duplicate of Subdistrict.shp (69 split rows, DBF declares wrong code page CP932)."

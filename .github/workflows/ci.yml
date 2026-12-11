@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    # Same OS family and GDAL (3.10) as the production image; Ubuntu 24.04's GDAL 3.8 is too old
+    # for Django's gis.W001 security check.
+    container: python:3.12-slim-trixie
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: geokit
+          POSTGRES_USER: geokit
+          POSTGRES_PASSWORD: geokit
+        options: >-
+          --health-cmd "pg_isready -U geokit -d geokit"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DATABASE_URL: postgis://geokit:geokit@postgres:5432/geokit
+    steps:
+      - name: Install git and GDAL/GEOS/PROJ
+        run: apt-get update && apt-get install -y --no-install-recommends git gdal-bin libgdal36 libgeos-c1t64 libproj25
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --all-extras
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type-check
+        run: uv run mypy src config tests
+      - name: Test
+        run: uv run pytest

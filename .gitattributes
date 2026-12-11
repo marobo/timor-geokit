@@ -1,0 +1,2 @@
+# Raw source data must stay byte-identical (checksums in data/sources/*.yaml).
+data/raw/** binary
