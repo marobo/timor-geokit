@@ -42,13 +42,25 @@ curl http://localhost:8000/healthz/
 Without Docker (local PostgreSQL + PostGIS):
 
 ```sh
-cp .env.example .env          # set DATABASE_URL, and GDAL/GEOS paths if needed
+cp .env.example .env          # then edit .env, see below
 uv sync --all-extras
 createdb geokit
 uv run python manage.py migrate
 uv run pytest
 uv run python manage.py runserver
 ```
+
+After copying `.env.example`, edit `.env`:
+
+- `DATABASE_URL`: the example credentials (`geokit:geokit`) match the Docker database only. For a local
+  server, use your own role, e.g. `postgis://<your-user>@localhost:5432/geokit` for Postgres.app.
+- **macOS:** point GeoDjango at a working GDAL/GEOS by uncommenting `GDAL_LIBRARY_PATH` and
+  `GEOS_LIBRARY_PATH`. Otherwise Django loads the first `libgdal` it finds (often Homebrew's), and if
+  that install is broken you get `OSError: dlopen(.../libgdal.dylib) ... Library not loaded`.
+  Postgres.app ships working universal builds at the paths shown in `.env.example`.
+- If your local GDAL is older than 3.9 (Postgres.app ships 3.8), Django's `gis.W001` security check
+  warns. Silence it **locally only** with `DJANGO_SILENCED_SYSTEM_CHECKS=gis.W001`. CI and production
+  use GDAL 3.10 and must not set it.
 
 ## Using GeoKit in another Django project
 
