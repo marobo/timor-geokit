@@ -43,3 +43,10 @@ jobs:
         run: uv run mypy src config tests
       - name: Test
         run: uv run pytest
+      - name: Migrations reverse cleanly
+        run: |
+          uv run python manage.py migrate
+          uv run python manage.py migrate geokit_geography zero
+          uv run python manage.py migrate geokit_provenance zero
+          uv run python manage.py migrate geokit_core zero
+          uv run python manage.py migrate

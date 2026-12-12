@@ -379,17 +379,22 @@ erDiagram
 |---|---|---|
 | `boundary` | `GIST (geom)`; partial `GIST (geom) WHERE valid_to IS NULL` | Fast point-in-polygon on current data |
 | `boundary` | Partial unique `(unit_id) WHERE valid_to IS NULL` | One current boundary per unit |
-| `boundary` | `CHECK (ST_IsValid(geom) AND NOT ST_IsEmpty(geom))`; `CHECK (ST_SRID(geom) = 4326)` | Invalid geometry cannot be stored |
+| `boundary` | `CHECK (ST_IsValid(geom) AND NOT ST_IsEmpty(geom))`; SRID 4326 and MultiPolygon enforced by the column type `geometry(MultiPolygon,4326)` | Invalid geometry cannot be stored |
 | `boundary` | Exclusion constraint `EXCLUDE USING gist (unit_id WITH =, daterange(valid_from, valid_to) WITH &&)` (needs `btree_gist`) | No overlapping validity periods |
 | `reference_point` | `GIST (location)` | Nearest-point queries (`<->` KNN) |
 | `administrative_unit` | `btree (level_id, valid_to)`; `btree (path text_pattern_ops)`; `btree (parent_id)` | Listing by level and subtree queries |
-| `administrative_unit` | Trigger: `parent.level.depth = level.depth - 1` (when the parent is not null) | Hierarchy integrity across levels |
-| `unit_code` | Partial unique `(scheme_id, value) WHERE valid_to IS NULL` | A code resolves to one current unit |
+| `administrative_unit` | Trigger: `parent.level.depth = level.depth - 1`; parent required for depth > 0 and forbidden at depth 0; `unit_type.level = level`; sets `path` and rewrites it for the subtree on re-parenting | Hierarchy integrity across levels; `path` is maintained by the database, not the service layer |
+| `administrative_level` | Trigger: `depth` cannot change while units use the level | Keeps the depth rule true for existing rows |
+| `unit_code` | Partial unique `(scheme_id, value) WHERE valid_to IS NULL`; partial unique `(unit_id, scheme_id) WHERE valid_to IS NULL` | A code resolves to one current unit; a unit has one current code per scheme |
 | `unit_name` | `GIN (name_normalized gin_trgm_ops)` (needs `pg_trgm`, `unaccent`) | Fuzzy, accent-insensitive search |
 | `unit_name` | Partial unique `(unit_id, language) WHERE is_preferred AND valid_to IS NULL` | One preferred name per language |
 | `unit_parent_history` | Exclusion constraint on `(unit_id, daterange)` | One parent at a time |
 
-Extensions: `postgis`, `pg_trgm`, `unaccent`, `btree_gist`.
+Every temporal table also has `CHECK (valid_to > valid_from)` when both are set. `valid_from IS NULL` means the start is unknown.
+
+Extensions: `postgis`, `pg_trgm`, `unaccent`, `btree_gist`. Created with `IF NOT EXISTS` by `geokit_core` migration 0001; never dropped on reverse.
+
+*As built in Phase 2 (2026-12-12): migrations `geokit_core.0001`, `geokit_provenance.0001–0002`, `geokit_geography.0001–0003`.*
 
 ### 4.4 Example: how current data maps
 
