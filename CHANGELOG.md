@@ -22,8 +22,9 @@ All notable changes to this project are documented here. Versions are released a
     `ChangeEventUnit`.
   - Database-enforced rules: valid, non-empty geometry; no overlapping validity periods
     (exclusion constraints); one current boundary, preferred name per language and code value;
-    parent exactly one level up, required below depth 0; unit type matches level; `path`
-    maintained by trigger for the whole subtree.
+    parent exactly one level up, required below depth 0; unit type matches level (and a
+    type's level, like a level's depth, is locked once units use it); `path` maintained by
+    trigger for the whole subtree.
   - Seeded configuration: 5 levels, 6 unit types (incl. `special_administrative_region`),
     5 code schemes (none official). No units.
   - CI checks that every migration reverses.

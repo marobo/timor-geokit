@@ -156,6 +156,16 @@ def test_level_depth_locked_once_used(tree: Tree) -> None:
         used.save()
 
 
+def test_unit_type_level_locked_once_used(tree: Tree) -> None:
+    unused = UnitType.objects.get(key="special_administrative_region")
+    unused.level = AdministrativeLevel.objects.get(key="administrative_post")
+    unused.save()  # no units use it yet
+    used = UnitType.objects.get(key="suco")
+    used.level = AdministrativeLevel.objects.get(key="aldeia")
+    with rejected("cannot change the level of unit type"), transaction.atomic():
+        used.save()
+
+
 def test_proxy_managers_filter_by_level(tree: Tree) -> None:
     assert set(Municipality.objects.all()) == {tree["mun"], tree["mun2"]}
     assert list(Suco.objects.all()) == [tree["suco"]]

@@ -14,9 +14,9 @@ class AdministrativeUnit(UUIDModel, TimeStampedModel, TemporalModel):
     """One administrative unit at any level. Its UUID survives renames, re-parenting and
     boundary changes.
 
-    Database triggers (migration 0001) enforce that ``parent`` is exactly one level up, that
-    ``unit_type`` belongs to ``level``, and keep ``path`` (``/uuid/…/uuid/``) up to date for the
-    unit and all its descendants.
+    Database triggers (migrations 0002, 0004) enforce that ``parent`` is exactly one level up,
+    that ``unit_type`` belongs to ``level`` (a type's level is locked once units use it), and
+    keep ``path`` (``/uuid/…/uuid/``) up to date for the unit and all its descendants.
     """
 
     level = models.ForeignKey(AdministrativeLevel, on_delete=models.PROTECT, related_name="units")
